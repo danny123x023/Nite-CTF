@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>niteCTF 2026 - SecHunters</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--line:#23303f;--text:#d7e0ea;--muted:#8193a6;--accent:#39d98a;--accent2:#5aa9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:48px 24px 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0f1620,var(--bg))}
+header h1{margin:0 0 6px;font-size:2.2rem;letter-spacing:.5px}
+header p{margin:0;color:var(--muted)}
+nav{position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+nav ul{list-style:none;margin:0;padding:12px 24px;display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--accent2);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+main{max-width:980px;margin:0 auto;padding:32px 24px 80px}
+section{margin-bottom:56px}
+h2.sec{font-size:1.6rem;border-bottom:1px solid var(--line);padding-bottom:8px;color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:24px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.badge{background:#1b2a3a;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+.badge.pts{color:var(--accent);border-color:#215a40}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#0f1822;color:var(--accent2)}
+code{background:#0c131b;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em;word-break:break-word}
+pre{background:#0a1017;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+pre code{border:none;padding:0;background:none}
+a{color:var(--accent2)}
+blockquote{border-left:3px solid var(--accent);margin:0;padding:4px 16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1>niteCTF 2026</h1>
+  <p>Team SecHunters &middot; Cryptonite, MIT Manipal &middot; 11-13 Dec 2026</p>
+</header>
+<nav><ul>
+  <li><a href="#results">Results</a></li>
+  <li><a href="#broken-rom">Broken Rom</a></li>
+  <li><a href="#monolith">Monolith</a></li>
+</ul></nav>
+<main>
+<section id="results">
+  <h2 class="sec">Results</h2>
+  
+<div class="grid">
+  <div class="card">
+    <h3>Scoreboard</h3>
+    <table><thead><tr><th>#</th><th>User</th><th>Score</th></tr></thead>
+    <tbody><tr><td>1</td><td>asirouter</td><td>100</td></tr><tr><td>2</td><td>denzuko Captain</td><td>0</td></tr><tr><td>3</td><td>Danny123</td><td>0</td></tr><tr><td>4</td><td>meade</td><td>0</td></tr><tr><td>5</td><td>MonkeySec</td><td>0</td></tr></tbody></table>
+  </div>
+  <div class="card">
+    <h3>Solves</h3>
+    <table><thead><tr><th>Challenge</th><th>Value</th><th>Time</th></tr></thead>
+    <tbody><tr><td>Broken Rom</td><td>50</td><td>December 11th, 7:45:47 AM</td></tr><tr><td>Monolith</td><td>50</td><td>December 11th, 6:36:46 AM</td></tr></tbody></table>
+  </div>
+</div>
+<div class="card">
+  <h3>Team</h3>
+  <p><strong>SecHunters</strong> &middot; Da Planet Security, Digit@l F0rtress &middot; United States</p>
+  <p><span class="badge pts">100 points</span> <span class="badge">511th place</span></p>
+</div>
+
+</section>
+
+<section id="broken-rom">
+  <h2 class="sec">Broken Rom</h2>
+  <div class="card">
+    <h3>Broken Rom — niteCTF 2026 writeup (high-level)</h3>
+    <div class="meta"><span class="badge">contest: niteCTF 2026</span><span class="badge">category: reverse engineering</span><span class="badge pts">points: 299</span></div>
+    <details><summary>Contents</summary><ul><li><a href="#broken-rom-challenge">Challenge</a></li><li><a href="#broken-rom-summary">Summary</a></li><li><a href="#broken-rom-background">Background</a></li><li><a href="#broken-rom-analysis-high-level">Analysis (high level)</a></li><li><a href="#broken-rom-lessons">Lessons</a></li></ul></details>
+    <div class="writeup"><h2 id="broken-rom-challenge">Challenge</h2>
+<ul>
+<li><strong>Contest:</strong> niteCTF 2026 (Cryptonite, MIT Manipal), 11 Dec 2026 12:00 UTC to 13 Dec 2026 12:00 UTC.</li>
+<li><strong>Category / points:</strong> reverse engineering, 299 points.</li>
+<li><strong>Remote:</strong> none. Everything is offline.</li>
+<li><strong>Flag format:</strong> <code>nite{...}</code>.</li>
+</ul>
+<p>The challenge gives a corrupted ROM for a custom bytecode virtual machine, along with the tool that corrupted it. The goal is to undo the corruption and then recover the encrypted flag.</p>
+<h2 id="broken-rom-summary">Summary</h2>
+<p>The corruption tool altered the ROM's code bytes using a lossy, one-way transformation driven by a pseudorandom stream. The ROM header still held some verification data about the original code, which made it possible to check candidate repairs. Once the ROM was restored, running it inside the VM revealed a flag cipher that depended on a timestamp-seeded table and a rolling XOR. Matching the known flag format and the published hash pinned down the answer.</p>
+<h2 id="broken-rom-background">Background</h2>
+<ul>
+<li><strong>Lossy one-way transforms.</strong> When a function discards information, many inputs map to the same output, so recovering the input requires extra constraints.</li>
+<li><strong>Check data as an oracle.</strong> Partial information left in the file can rule out wrong guesses quickly.</li>
+<li><strong>Rolling-XOR ciphers.</strong> When each ciphertext byte depends on the previous one, a known plaintext prefix and a hash of the full flag are enough to narrow the search.</li>
+</ul>
+<h2 id="broken-rom-analysis-high-level">Analysis (high level)</h2>
+<ol>
+<li><strong>Triage.</strong> Identified the two binaries, the ROM format, and the flag-hash file from their strings and layout.</li>
+<li><strong>Understanding the corruption.</strong> Worked out what the corruption tool did to the code bytes and how the header linked back to the original.</li>
+<li><strong>Repairing the ROM.</strong> Recovered the parameters that generated the corruption, then rebuilt the original code and checked it against the header.</li>
+<li><strong>Running the VM.</strong> Traced the repaired ROM to see how it encrypts the flag, with timing-dependent behavior stubbed out so the run was deterministic.</li>
+<li><strong>Recovering the flag.</strong> Used the known prefix and the published hash to select the correct plaintext.</li>
+</ol>
+<h2 id="broken-rom-lessons">Lessons</h2>
+<ul>
+<li>Lossy transforms are weaker than they look when the file also stores check data.</li>
+<li>Stub environment-dependent calls (such as time) when you need a reproducible trace.</li>
+<li>Known flag prefixes and published hashes are strong filters.</li>
+</ul>
+<p>Exact commands, scripts, and the full recovery procedure are omitted from this version.</p></div>
+  </div>
+</section>
+
+<section id="monolith">
+  <h2 class="sec">Monolith</h2>
+  <div class="card">
+    <h3>Monolith — niteCTF 2026 writeup (high-level)</h3>
+    <div class="meta"><span class="badge">contest: niteCTF 2026</span><span class="badge">category: cryptography</span><span class="badge pts">points: 74</span></div>
+    <details><summary>Contents</summary><ul><li><a href="#monolith-challenge">Challenge</a></li><li><a href="#monolith-summary">Summary</a></li><li><a href="#monolith-background">Background</a></li><li><a href="#monolith-analysis-high-level">Analysis (high level)</a></li><li><a href="#monolith-lessons">Lessons</a></li></ul></details>
+    <div class="writeup"><h2 id="monolith-challenge">Challenge</h2>
+<ul>
+<li><strong>Contest:</strong> niteCTF 2026 (Cryptonite, MIT Manipal), 11 Dec 2026 12:00 UTC to 13 Dec 2026 12:00 UTC.</li>
+<li><strong>Category / points:</strong> cryptography, 74 points.</li>
+<li><strong>Remote:</strong> none. Everything is solved offline from the handout.</li>
+<li><strong>Flag format:</strong> <code>nite{...}</code>, where the flag is the 128-bit world seed as 32 hex digits.</li>
+</ul>
+<p>The handout contains a voxel world file and the generator that built it. The task is to recover the seed that produced the world.</p>
+<h2 id="monolith-summary">Summary</h2>
+<p>The world generator derives most of its features from a one-way function of the seed, but one feature type follows a simpler pseudorandom sequence that starts from the seed. Each placed landmark in the world leaks a few bits of that sequence through its geometry. Collecting enough of these leaks and treating them as constraints on the unknown starting state turns the problem into a lattice problem. Solving it recovers the seed, and regenerating the world with that seed matched the original file.</p>
+<h2 id="monolith-background">Background</h2>
+<ul>
+<li><strong>Linear congruential generators.</strong> Simple modular generators have structure that can be exploited when partial output is known.</li>
+<li><strong>Leaking low bits.</strong> Knowing only part of each output still constrains the hidden state, and enough observations can pin it down.</li>
+<li><strong>Lattice reduction.</strong> Problems of the form "find a vector close to a target" can be solved with lattice reduction algorithms such as LLL and its successors.</li>
+<li><strong>Verification.</strong> Regenerating the world from the candidate seed and comparing it with the handout confirms the answer.</li>
+</ul>
+<h2 id="monolith-analysis-high-level">Analysis (high level)</h2>
+<ol>
+<li><strong>Triage.</strong> Identified the file format, the compression layer, and the generator's usage and seed format.</li>
+<li><strong>Locating the leak.</strong> Found which world features depend on the seed-derived sequence and how they encode its output.</li>
+<li><strong>Collecting observations.</strong> Extracted the leaked values and their positions in the sequence.</li>
+<li><strong>Recovering the state.</strong> Set up the constraints as a lattice problem and solved for the starting state.</li>
+<li><strong>Verifying.</strong> Regenerated the world from the recovered seed and compared it with the original after decompression.</li>
+</ol>
+<h2 id="monolith-lessons">Lessons</h2>
+<ul>
+<li>Always check whether a generator's output leaks through another channel.</li>
+<li>Compare decompressed data, not compressed bytes, because different compressors can produce different output for the same content.</li>
+<li>Information counting (observed bits versus unknown bits) tells you early whether a lattice attack is viable.</li>
+</ul>
+<p>Exact tooling, parameters, and the full recovery procedure are omitted from this version.</p></div>
+  </div>
+</section>
+
+</main>
+<footer>niteCTF 2026 writeups &middot; generated from the uploaded markdown files</footer>
+</body>
+</html>
